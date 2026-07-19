@@ -1,0 +1,68 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Gallery{% endblock %}
+{% block page_title %}Gallery{% endblock %}
+{% block page_subtitle %}Manage project photos and videos{% endblock %}
+{% block content %}
+<!-- Upload Form -->
+<div class="bt-card p-4 mb-4">
+  <h6 class="fw-700 mb-3">Upload New Media</h6>
+  <form method="POST" action="{{ url_for('admin.add_gallery') }}" enctype="multipart/form-data">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="bt-label">Title *</label>
+        <input type="text" name="title" class="bt-form-control form-control" required />
+      </div>
+      <div class="col-md-2">
+        <label class="bt-label">Category</label>
+        <select name="category" class="bt-form-control form-control">
+          {% for cat in ['Residential','Commercial','Industrial','Ground Mount'] %}
+          <option value="{{ cat }}">{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="bt-label">Type</label>
+        <select name="media_type" class="bt-form-control form-control">
+          <option value="image">Image</option>
+          <option value="video">Video</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="bt-label">File *</label>
+        <input type="file" name="media" class="bt-form-control form-control" accept="image/*,video/*" required />
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn bt-btn-primary w-100"><i class="bi bi-cloud-upload me-1"></i>Upload</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Gallery Grid -->
+<div class="row g-3">
+  {% for item in items %}
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="bt-card p-0 overflow-hidden">
+      {% if item.media_type == 'video' %}
+        <video src="{{ url_for('static', filename=item.media_path) }}" style="width:100%;height:160px;object-fit:cover"></video>
+      {% else %}
+        <img src="{{ url_for('static', filename=item.media_path) }}" alt="{{ item.title }}" style="width:100%;height:160px;object-fit:cover" />
+      {% endif %}
+      <div class="p-3">
+        <div class="small fw-600 mb-1">{{ item.title }}</div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="badge bg-secondary x-small">{{ item.category }}</span>
+          <form method="POST" action="{{ url_for('admin.delete_gallery', gid=item.id) }}" onsubmit="return confirm('Delete?')">
+            <button type="submit" class="btn btn-sm btn-outline-danger py-0"><i class="bi bi-trash"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12 text-center text-muted py-5">
+    <i class="bi bi-images fs-1 d-block mb-2"></i>No gallery items yet.
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

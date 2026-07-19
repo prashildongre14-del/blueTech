@@ -1,0 +1,123 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block page_title %}Order #{{ order.id }}{% endblock %}
+{% block page_subtitle %}{{ order.customer.name }} — {{ order.status }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <!-- Left column: Customer & Order Info -->
+  <div class="col-lg-4">
+    <div class="bt-card p-4 mb-4">
+      <h6 class="fw-700 mb-3 text-muted text-uppercase" style="font-size:0.75rem;letter-spacing:1px">Customer</h6>
+      <div class="fw-700 fs-6 mb-1">{{ order.customer.name }}</div>
+      <div class="small text-muted mb-1">{{ order.customer.user.email }}</div>
+      <div class="small text-muted mb-1"><i class="bi bi-telephone me-1"></i>{{ order.customer.mobile_number }}</div>
+      <div class="small text-muted"><i class="bi bi-geo-alt me-1"></i>{{ order.customer.city }}, {{ order.customer.state }}</div>
+    </div>
+
+    <div class="bt-card p-4 mb-4">
+      <h6 class="fw-700 mb-3 text-muted text-uppercase" style="font-size:0.75rem;letter-spacing:1px">Order Details</h6>
+      <ul class="list-unstyled small mb-0">
+        <li class="mb-2"><span class="text-muted">Capacity:</span> <span class="fw-600 text-accent">{{ order.capacity_required }} kW</span></li>
+        <li class="mb-2"><span class="text-muted">Roof Type:</span> {{ order.roof_type }}</li>
+        <li class="mb-2"><span class="text-muted">Brand:</span> {{ order.brand.name if order.brand else '—' }}</li>
+        <li class="mb-2"><span class="text-muted">Placed:</span> {{ order.created_at.strftime('%d %b %Y, %H:%M') }}</li>
+        <li class="mb-2"><span class="text-muted">Updated:</span> {{ order.updated_at.strftime('%d %b %Y') }}</li>
+      </ul>
+    </div>
+
+    <!-- Update Order Form -->
+    <div class="bt-card p-4">
+      <h6 class="fw-700 mb-3 text-muted text-uppercase" style="font-size:0.75rem;letter-spacing:1px">Update Order</h6>
+      <form method="POST" action="{{ url_for('admin.update_order', oid=order.id) }}">
+        <div class="mb-3">
+          <label class="bt-label">Status</label>
+          <select name="status" class="bt-form-control form-control">
+            {% for s in ['Pending','Approved','Survey Scheduled','Installation Started','Testing','Completed'] %}
+            <option value="{{ s }}" {% if order.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="bt-label">Assign Brand</label>
+          <select name="brand_id" class="bt-form-control form-control">
+            <option value="">— No brand —</option>
+            {% for b in brands %}
+            <option value="{{ b.id }}" {% if order.brand_id == b.id %}selected{% endif %}>{{ b.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="bt-label">Quote Amount (₹)</label>
+          <input type="number" name="quote_amount" class="bt-form-control form-control" step="0.01" value="{{ order.quote_amount }}" />
+        </div>
+        <button type="submit" class="btn bt-btn-primary w-100">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right column: Project Reports -->
+  <div class="col-lg-8">
+    <!-- Add Report -->
+    <div class="bt-card p-4 mb-4">
+      <h6 class="fw-700 mb-3">Add Project Report</h6>
+      <form method="POST" action="{{ url_for('admin.add_report', oid=order.id) }}" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="bt-label">Progress (%)</label>
+          <input type="range" name="progress_percentage" class="form-range" min="0" max="100" step="5" value="0" id="progressRange"
+                 oninput="document.getElementById('progressVal').textContent=this.value+'%'" />
+          <div class="small text-accent fw-600 mt-1" id="progressVal">0%</div>
+        </div>
+        <div class="mb-3">
+          <label class="bt-label">Update Note *</label>
+          <textarea name="update_text" class="bt-form-control form-control" rows="3" required placeholder="Describe the progress..."></textarea>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="bt-label">Photo (optional)</label>
+            <input type="file" name="photo" class="bt-form-control form-control" accept="image/*" />
+          </div>
+          <div class="col-md-6">
+            <label class="bt-label">PDF Report (optional)</label>
+            <input type="file" name="pdf" class="bt-form-control form-control" accept=".pdf" />
+          </div>
+        </div>
+        <button type="submit" class="btn bt-btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Report</button>
+      </form>
+    </div>
+
+    <!-- Report Timeline -->
+    <div class="bt-card p-4">
+      <h6 class="fw-700 mb-4">Project Timeline</h6>
+      {% if order.project_reports %}
+      <div class="order-timeline">
+        {% for report in order.project_reports|sort(attribute='created_at', reverse=true) %}
+        <div class="timeline-item">
+          <div class="timeline-dot {% if report.progress_percentage == 100 %}completed{% elif report.progress_percentage > 0 %}pending{% endif %}"></div>
+          <div class="mb-1">
+            <span class="fw-700">{{ report.progress_percentage }}% Complete</span>
+            <span class="text-muted small ms-2">{{ report.created_at.strftime('%d %b %Y, %H:%M') }}</span>
+          </div>
+          <p class="small text-muted mb-2">{{ report.update_text }}</p>
+          <div class="bt-progress mb-2" style="width:200px">
+            <div class="bt-progress-bar" style="width:{{ report.progress_percentage }}%"></div>
+          </div>
+          <div class="d-flex gap-2">
+            {% if report.photo_path %}
+              <a href="{{ url_for('static', filename=report.photo_path) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-image me-1"></i>Photo</a>
+            {% endif %}
+            {% if report.pdf_path %}
+              <a href="{{ url_for('static', filename=report.pdf_path) }}" target="_blank" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-pdf me-1"></i>PDF</a>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="text-center text-muted py-4">
+        <i class="bi bi-clipboard-x fs-2 d-block mb-2"></i>No reports added yet.
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

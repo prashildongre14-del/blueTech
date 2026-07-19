@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="text-center mb-5" data-aos="fade-up">
+    <span class="section-label">Get in Touch</span>
+    <h1 class="section-title">Contact <span class="gradient-text">BlueTech</span></h1>
+    <div class="section-divider mx-auto"></div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Info cards -->
+    <div class="col-lg-4">
+      <div class="row g-3">
+        {% set contacts = [
+        ('bi-telephone-fill','bg-primary bg-opacity-10 text-primary','Call Us','+91 98607 05758 , +91
+        7559339944','Mon-Sat, 9AM–6PM'),
+        ('bi-whatsapp','bg-success bg-opacity-10 text-success','WhatsApp','+91 98607 05758, +91 7559339944','Quick
+        responses'),
+        ('bi-envelope-fill','bg-warning bg-opacity-10 text-warning','Email Us','msbluetechengineer@gmail.com','We reply
+        within
+        24hrs'),
+        ('bi-geo-alt-fill','bg-danger bg-opacity-10 text-danger','Visit Us','Plot No.30, Eastern India Layout, OM Nagar
+        Nara Road, Nagpur - 440030','Get
+        directions'),
+        ] %}
+        {% for icon, cls, title, val, sub in contacts %}
+        <div class="col-12" data-aos="fade-right" data-aos-delay="{{ loop.index0 * 80 }}">
+          <div class="contact-card text-start d-flex align-items-center gap-3">
+            <div class="contact-icon {{ cls }}" style="flex-shrink:0">
+              <i class="bi {{ icon }}"></i>
+            </div>
+            <div>
+              <div class="small text-muted mb-1">{{ title }}</div>
+              <div class="fw-700">{{ val }}</div>
+              <div class="small text-muted">{{ sub }}</div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Contact form -->
+    <div class="col-lg-8" data-aos="fade-left">
+      <div class="bt-card p-4">
+        <h5 class="fw-700 mb-4">Send us a Message</h5>
+        <form method="POST" action="{{ url_for('public.contact') }}">
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="bt-label">Your Name *</label>
+              <input type="text" name="name" class="bt-form-control form-control" required />
+            </div>
+            <div class="col-md-6">
+              <label class="bt-label">Email *</label>
+              <input type="email" name="email" class="bt-form-control form-control" required />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="bt-label">Subject *</label>
+            <select name="subject" class="bt-form-control form-control" required>
+              <option value="" disabled selected>Choose a subject</option>
+              {% for s in ['Solar Installation Inquiry','Product Information','Pricing & Quote','Service &
+              Maintenance','Government Subsidy Help','Other'] %}
+              <option value="{{ s }}">{{ s }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="bt-label">Message *</label>
+            <textarea name="message" class="bt-form-control form-control" rows="5"
+              placeholder="Tell us about your solar requirements..." required></textarea>
+          </div>
+          <button type="submit" id="contactBtn" class="btn bt-btn-accent fw-700">
+            <i class="bi bi-send me-2"></i>Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

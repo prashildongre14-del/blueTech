@@ -1,0 +1,44 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}{% if brand %}Edit Brand{% else %}Add Brand{% endif %}{% endblock %}
+{% block page_title %}{% if brand %}Edit Brand{% else %}Add Brand{% endif %}{% endblock %}
+{% block content %}
+<div style="max-width:600px">
+  <div class="bt-card p-4">
+    <form method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label class="bt-label">Brand Name *</label>
+        <input type="text" name="name" class="bt-form-control form-control" value="{{ brand.name if brand else '' }}" required />
+      </div>
+      <div class="mb-3">
+        <label class="bt-label">Description</label>
+        <textarea name="description" class="bt-form-control form-control" rows="3">{{ brand.description if brand else '' }}</textarea>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="bt-label">Warranty</label>
+          <input type="text" name="warranty" class="bt-form-control form-control" placeholder="e.g. 25 Years" value="{{ brand.warranty if brand else '' }}" />
+        </div>
+        <div class="col-md-6">
+          <label class="bt-label">Efficiency</label>
+          <input type="text" name="efficiency" class="bt-form-control form-control" placeholder="e.g. 21.5%" value="{{ brand.efficiency if brand else '' }}" />
+        </div>
+        <div class="col-12">
+          <label class="bt-label">Pricing Range</label>
+          <input type="text" name="pricing_range" class="bt-form-control form-control" placeholder="e.g. ₹25–35/Watt" value="{{ brand.pricing_range if brand else '' }}" />
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="bt-label">Brand Logo</label>
+        {% if brand and brand.logo_path %}
+          <div class="mb-2"><img src="{{ url_for('static', filename=brand.logo_path) }}" style="height:50px" /></div>
+        {% endif %}
+        <input type="file" name="logo" class="bt-form-control form-control" accept="image/*" />
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn bt-btn-primary">{{ 'Update Brand' if brand else 'Add Brand' }}</button>
+        <a href="{{ url_for('admin.brands') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

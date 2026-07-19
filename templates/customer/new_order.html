@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}New Order{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width:620px">
+  <div class="bt-card p-4">
+    <div class="mb-4">
+      <h4 class="fw-800 mb-1">Place a Solar Order</h4>
+      <p class="text-muted small">Tell us your requirements and we'll prepare a custom quote.</p>
+    </div>
+    <form method="POST" action="{{ url_for('customer.new_order') }}">
+      <div class="mb-3">
+        <label class="bt-label">Preferred Solar Brand (optional)</label>
+        <select name="brand_id" class="bt-form-control form-control">
+          <option value="">— No preference, recommend best —</option>
+          {% for b in brands %}
+          <option value="{{ b.id }}">{{ b.name }}{% if b.efficiency %} ({{ b.efficiency }}){% endif %}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="bt-label">Roof Type</label>
+          <select name="roof_type" class="bt-form-control form-control" required>
+            {% for rt in ['RCC Flat','Tilted / Sloped','Sheet Roof','Ground Mount'] %}
+            <option value="{{ rt }}" {% if customer.roof_type == rt %}selected{% endif %}>{{ rt }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="bt-label">Required Capacity (kW)</label>
+          <input type="number" name="capacity_required" class="bt-form-control form-control" step="0.5" min="1" value="{{ customer.solar_capacity_required }}" required />
+        </div>
+      </div>
+      <div class="p-3 rounded-3 mb-4 small" style="background:rgba(2,132,199,0.07);border:1px solid rgba(2,132,199,0.2)">
+        <i class="bi bi-info-circle text-sky me-2"></i>
+        Our team will contact you within 24 hours to schedule a free site survey.
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn bt-btn-accent fw-700"><i class="bi bi-send me-2"></i>Submit Order</button>
+        <a href="{{ url_for('customer.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

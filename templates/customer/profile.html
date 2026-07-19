@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width:600px">
+  <h4 class="fw-800 mb-4">My Profile</h4>
+  <div class="bt-card p-4">
+    <form method="POST" action="{{ url_for('customer.profile') }}">
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="bt-label">Full Name</label>
+          <input type="text" name="name" class="bt-form-control form-control" value="{{ customer.name }}" required />
+        </div>
+        <div class="col-md-6">
+          <label class="bt-label">Mobile Number</label>
+          <input type="tel" name="mobile_number" class="bt-form-control form-control" value="{{ customer.mobile_number }}" required />
+        </div>
+        <div class="col-md-6">
+          <label class="bt-label">Email (read-only)</label>
+          <input type="email" class="bt-form-control form-control" value="{{ current_user.email }}" disabled />
+        </div>
+        <div class="col-12">
+          <label class="bt-label">Address</label>
+          <textarea name="address" class="bt-form-control form-control" rows="2" required>{{ customer.address }}</textarea>
+        </div>
+        <div class="col-md-6">
+          <label class="bt-label">City</label>
+          <input type="text" name="city" class="bt-form-control form-control" value="{{ customer.city }}" required />
+        </div>
+        <div class="col-md-6">
+          <label class="bt-label">State</label>
+          <input type="text" name="state" class="bt-form-control form-control" value="{{ customer.state }}" required />
+        </div>
+      </div>
+      <hr class="border-secondary my-4" />
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="bt-label">Roof Type (view)</label>
+          <input type="text" class="bt-form-control form-control" value="{{ customer.roof_type }}" disabled />
+        </div>
+        <div class="col-md-6">
+          <label class="bt-label">Solar Capacity Required</label>
+          <input type="text" class="bt-form-control form-control" value="{{ customer.solar_capacity_required }} kW" disabled />
+        </div>
+      </div>
+      <div class="mt-4">
+        <button type="submit" class="btn bt-btn-primary fw-700">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

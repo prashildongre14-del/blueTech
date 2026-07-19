@@ -1,0 +1,47 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Customers{% endblock %}
+{% block page_title %}Customers{% endblock %}
+{% block page_subtitle %}{{ customers|length }} registered customers{% endblock %}
+{% block content %}
+<div class="bt-card p-0">
+  <div class="px-4 py-3 border-bottom" style="border-color:var(--bt-border)!important">
+    <input type="text" id="searchInput" class="bt-form-control form-control" placeholder="Search customers..." oninput="filterTable(this.value)" style="max-width:320px" />
+  </div>
+  <div class="table-responsive">
+    <table class="bt-table" id="custTable">
+      <thead>
+        <tr>
+          <th>#</th><th>Name</th><th>Email</th><th>Mobile</th><th>City</th><th>Roof Type</th><th>Capacity (kW)</th><th>Orders</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in customers %}
+        <tr>
+          <td class="text-muted small">{{ loop.index }}</td>
+          <td class="fw-600">{{ c.name }}</td>
+          <td class="small text-muted">{{ c.user.email }}</td>
+          <td>{{ c.mobile_number }}</td>
+          <td>{{ c.city }}</td>
+          <td><span class="badge bg-secondary">{{ c.roof_type }}</span></td>
+          <td>{{ c.solar_capacity_required }}</td>
+          <td><span class="badge bg-primary bg-opacity-20 text-primary">{{ c.orders|length }}</span></td>
+          <td>
+            <a href="{{ url_for('admin.customer_detail', cid=c.id) }}" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted py-4">No customers registered yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function filterTable(q) {
+  const rows = document.querySelectorAll('#custTable tbody tr');
+  rows.forEach(r => r.style.display = r.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none');
+}
+</script>
+{% endblock %}

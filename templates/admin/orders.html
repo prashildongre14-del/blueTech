@@ -1,0 +1,43 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Orders{% endblock %}
+{% block page_title %}Orders{% endblock %}
+{% block page_subtitle %}All customer orders{% endblock %}
+{% block content %}
+<div class="bt-card p-0">
+  <div class="px-4 py-3 border-bottom" style="border-color:var(--bt-border)!important">
+    <input type="text" class="bt-form-control form-control" placeholder="Search orders..." oninput="filterTable(this.value)" style="max-width:320px" />
+  </div>
+  <div class="table-responsive">
+    <table class="bt-table" id="ordersTable">
+      <thead>
+        <tr><th>#</th><th>Customer</th><th>City</th><th>Capacity</th><th>Brand</th><th>Status</th><th>Quote</th><th>Date</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td class="text-muted small">#{{ order.id }}</td>
+          <td class="fw-600">{{ order.customer.name }}</td>
+          <td class="small text-muted">{{ order.customer.city }}</td>
+          <td>{{ order.capacity_required }} kW</td>
+          <td>{{ order.brand.name if order.brand else '—' }}</td>
+          <td><span class="badge status-{{ order.status.lower().replace(' ','-') }} px-3 py-1 rounded-pill">{{ order.status }}</span></td>
+          <td class="text-accent">{% if order.quote_amount > 0 %}₹{{ "{:,.0f}".format(order.quote_amount) }}{% else %}—{% endif %}</td>
+          <td class="small text-muted">{{ order.created_at.strftime('%d %b %Y') }}</td>
+          <td><a href="{{ url_for('admin.order_detail', oid=order.id) }}" class="btn btn-sm btn-outline-info"><i class="bi bi-pencil-square"></i></a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted py-5">No orders yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function filterTable(q) {
+  document.querySelectorAll('#ordersTable tbody tr').forEach(r =>
+    r.style.display = r.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none');
+}
+</script>
+{% endblock %}

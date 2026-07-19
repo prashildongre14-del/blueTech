@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="auth-page py-5" style="min-height:100vh;align-items:flex-start">
+  <div style="max-width:640px;width:100%;margin:0 auto">
+    <div class="auth-card" style="max-width:100%">
+      <div class="text-center mb-4">
+        <div class="brand-logo-circle mx-auto mb-3" style="width:56px;height:56px">
+          <i class="bi bi-sun-fill text-warning fs-4"></i>
+        </div>
+        <h3 class="fw-800 mb-1">Get Started Today</h3>
+        <p class="text-muted small">Create your solar customer account in minutes</p>
+      </div>
+      <form method="POST" action="{{ url_for('auth.register') }}" enctype="multipart/form-data">
+        <!-- Personal Info -->
+        <div class="mb-3 p-3 rounded-3" style="background:rgba(255,255,255,0.02);border:1px solid var(--bt-border)">
+          <div class="small fw-700 text-muted text-uppercase mb-3" style="letter-spacing:1px">Personal Information</div>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="bt-label" for="name">Full Name</label>
+              <input type="text" id="name" name="name" class="bt-form-control form-control" placeholder="John Doe" required />
+            </div>
+            <div class="col-md-6">
+              <label class="bt-label" for="email">Email</label>
+              <input type="email" id="email" name="email" class="bt-form-control form-control" placeholder="you@example.com" required />
+            </div>
+            <div class="col-md-6">
+              <label class="bt-label" for="mobile_number">Mobile Number</label>
+              <input type="tel" id="mobile_number" name="mobile_number" class="bt-form-control form-control" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="col-md-6">
+              <label class="bt-label" for="password">Password</label>
+              <input type="password" id="password" name="password" class="bt-form-control form-control" placeholder="Min. 8 characters" required />
+            </div>
+            <div class="col-md-6">
+              <label class="bt-label" for="confirm_password">Confirm Password</label>
+              <input type="password" id="confirm_password" name="confirm_password" class="bt-form-control form-control" placeholder="Repeat password" required />
+            </div>
+          </div>
+        </div>
+        <!-- Address -->
+        <div class="mb-3 p-3 rounded-3" style="background:rgba(255,255,255,0.02);border:1px solid var(--bt-border)">
+          <div class="small fw-700 text-muted text-uppercase mb-3" style="letter-spacing:1px">Address Details</div>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="bt-label" for="address">Full Address</label>
+              <textarea id="address" name="address" class="bt-form-control form-control" rows="2" placeholder="House/Plot no, Street, Area" required></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="bt-label" for="city">City</label>
+              <input type="text" id="city" name="city" class="bt-form-control form-control" placeholder="Mumbai" required />
+            </div>
+            <div class="col-md-6">
+              <label class="bt-label" for="state">State</label>
+              <input type="text" id="state" name="state" class="bt-form-control form-control" placeholder="Maharashtra" required />
+            </div>
+          </div>
+        </div>
+        <!-- Solar Info -->
+        <div class="mb-4 p-3 rounded-3" style="background:rgba(255,255,255,0.02);border:1px solid var(--bt-border)">
+          <div class="small fw-700 text-muted text-uppercase mb-3" style="letter-spacing:1px">Solar Requirements</div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="bt-label" for="roof_type">Roof Type</label>
+              <select id="roof_type" name="roof_type" class="bt-form-control form-control" required>
+                <option value="" disabled selected>Select roof type</option>
+                <option value="RCC Flat">RCC Flat</option>
+                <option value="Tilted / Sloped">Tilted / Sloped</option>
+                <option value="Sheet Roof">Sheet Roof</option>
+                <option value="Ground Mount">Ground Mount</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="bt-label" for="solar_capacity_required">Required Capacity (kW)</label>
+              <input type="number" id="solar_capacity_required" name="solar_capacity_required" class="bt-form-control form-control" placeholder="e.g. 5" step="0.5" min="1" required />
+            </div>
+            <div class="col-12">
+              <label class="bt-label" for="electricity_bill">Upload Electricity Bill (Optional)</label>
+              <input type="file" id="electricity_bill" name="electricity_bill" class="bt-form-control form-control" accept=".pdf,.jpg,.jpeg,.png" />
+              <div class="small text-muted mt-1">PDF, JPG or PNG — Max 10MB</div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" id="registerBtn" class="btn bt-btn-primary w-100 py-3 fw-700 fs-6">
+          <i class="bi bi-person-check me-2"></i>Create Account
+        </button>
+      </form>
+      <p class="text-center text-muted small mt-4 mb-0">
+        Already have an account?
+        <a href="{{ url_for('auth.login') }}" class="text-accent fw-600 text-decoration-none ms-1">Sign In</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

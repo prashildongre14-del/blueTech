@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <a href="{{ url_for('customer.dashboard') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
+    <div>
+      <h4 class="fw-800 mb-0">Order #{{ order.id }}</h4>
+      <div class="small text-muted">Placed on {{ order.created_at.strftime('%d %B %Y') }}</div>
+    </div>
+    <span class="ms-auto badge status-{{ order.status.lower().replace(' ','-') }} px-4 py-2 rounded-pill fs-6">
+      {{ order.status }}
+    </span>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="bt-card p-4 mb-4">
+        <h6 class="fw-700 mb-3 text-muted text-uppercase" style="font-size:0.75rem;letter-spacing:1px">Order Summary</h6>
+        <ul class="list-unstyled small">
+          <li class="d-flex justify-content-between py-2 border-bottom" style="border-color:var(--bt-border)!important">
+            <span class="text-muted">Capacity</span><span class="fw-600">{{ order.capacity_required }} kW</span>
+          </li>
+          <li class="d-flex justify-content-between py-2 border-bottom" style="border-color:var(--bt-border)!important">
+            <span class="text-muted">Roof Type</span><span>{{ order.roof_type }}</span>
+          </li>
+          <li class="d-flex justify-content-between py-2 border-bottom" style="border-color:var(--bt-border)!important">
+            <span class="text-muted">Brand</span><span>{{ order.brand.name if order.brand else 'To be assigned' }}</span>
+          </li>
+          <li class="d-flex justify-content-between py-2">
+            <span class="text-muted">Quote</span>
+            <span class="fw-700 text-accent">{% if order.quote_amount > 0 %}₹{{ "{:,.0f}".format(order.quote_amount) }}{% else %}Pending{% endif %}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Progress -->
+      <div class="bt-card p-4">
+        <h6 class="fw-700 mb-3 text-muted text-uppercase" style="font-size:0.75rem;letter-spacing:1px">Overall Progress</h6>
+        {% set progress = order.project_reports[-1].progress_percentage if order.project_reports else 0 %}
+        <div class="d-flex justify-content-between mb-2">
+          <span class="small text-muted">Installation Progress</span>
+          <span class="fw-700 text-accent">{{ progress }}%</span>
+        </div>
+        <div class="bt-progress mb-3" style="height:10px">
+          <div class="bt-progress-bar" style="width:{{ progress }}%"></div>
+        </div>
+        <div class="row g-2 text-center">
+          {% for stage, pct in [('Survey',20),('Approval',40),('Install',70),('Testing',90),('Done',100)] %}
+          <div class="col">
+            <div class="small {% if progress >= pct %}text-accent{% else %}text-muted{% endif %}">
+              <i class="bi bi-{% if progress >= pct %}check-circle-fill{% else %}circle{% endif %}"></i>
+            </div>
+            <div style="font-size:0.65rem;color:#475569">{{ stage }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="bt-card p-4">
+        <h6 class="fw-700 mb-4">Project Timeline</h6>
+        {% if order.project_reports %}
+        <div class="order-timeline">
+          {% for report in order.project_reports|sort(attribute='created_at', reverse=true) %}
+          <div class="timeline-item">
+            <div class="timeline-dot {% if report.progress_percentage == 100 %}completed{% else %}pending{% endif %}"></div>
+            <div class="fw-700 mb-1">{{ report.progress_percentage }}% — <span class="text-muted fw-400">{{ report.created_at.strftime('%d %b %Y, %H:%M') }}</span></div>
+            <p class="small text-muted mb-2">{{ report.update_text }}</p>
+            {% if report.photo_path %}
+              <img src="{{ url_for('static', filename=report.photo_path) }}" class="rounded-3 mb-2" style="max-width:200px;border:1px solid var(--bt-border)" />
+            {% endif %}
+            <div class="d-flex gap-2 flex-wrap">
+              {% if report.photo_path %}
+              <a href="{{ url_for('static', filename=report.photo_path) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-image me-1"></i>Photo</a>
+              {% endif %}
+              {% if report.pdf_path %}
+              <a href="{{ url_for('static', filename=report.pdf_path) }}" target="_blank" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-pdf me-1"></i>PDF Report</a>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center text-muted py-5">
+          <i class="bi bi-hourglass-split fs-1 d-block mb-2 text-accent"></i>
+          <p>Our team will update you here as the project progresses.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

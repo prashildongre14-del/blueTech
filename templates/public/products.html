@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Solar Products{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="text-center mb-5" data-aos="fade-up">
+    <span class="section-label">Catalog</span>
+    <h1 class="section-title">Solar <span class="gradient-text">Products</span></h1>
+    <div class="section-divider mx-auto"></div>
+  </div>
+
+  <!-- Brand filter -->
+  <div class="d-flex flex-wrap gap-2 justify-content-center mb-5" data-aos="fade-up">
+    <a href="{{ url_for('public.products') }}" class="btn btn-sm {% if not selected_brand %}bt-btn-primary{% else %}btn-outline-secondary{% endif %}">All</a>
+    {% for b in brands %}
+    <a href="{{ url_for('public.products', brand_id=b.id) }}"
+       class="btn btn-sm {% if selected_brand == b.id %}bt-btn-primary{% else %}btn-outline-secondary{% endif %}">
+      {{ b.name }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Products grid -->
+  <div class="row g-4">
+    {% for p in products %}
+    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 60 }}">
+      <div class="product-card h-100">
+        <div class="p-4 position-relative">
+          <span class="product-badge">{{ p.type }}</span>
+          <div class="mb-3" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(2,132,199,0.15),rgba(2,132,199,0.05));display:flex;align-items:center;justify-content:center">
+            <i class="bi bi-{% if p.type == 'Panel' %}sun{% elif p.type == 'Inverter' %}cpu{% elif p.type == 'Battery' %}battery-half{% else %}plug{% endif %} fs-4 text-sky"></i>
+          </div>
+          <h6 class="fw-700 mb-1">{{ p.name }}</h6>
+          <div class="small text-muted mb-2">{{ p.brand.name }}</div>
+          {% if p.capacity %}<div class="small text-accent mb-2"><i class="bi bi-lightning-charge me-1"></i>{{ p.capacity }}</div>{% endif %}
+          {% if p.description %}<p class="small text-muted mb-3">{{ p.description[:80] }}{% if p.description|length > 80 %}...{% endif %}</p>{% endif %}
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="fw-800 text-accent fs-5">₹{{ "{:,.0f}".format(p.price) }}</div>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-sm bt-btn-primary">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center text-muted py-5">
+      <i class="bi bi-box-seam fs-1 d-block mb-2"></i>No products available yet.
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

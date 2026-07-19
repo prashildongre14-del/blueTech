@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Gallery{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="text-center mb-5" data-aos="fade-up">
+    <span class="section-label">Portfolio</span>
+    <h1 class="section-title">Our <span class="gradient-text">Installations</span></h1>
+    <div class="section-divider mx-auto"></div>
+  </div>
+
+  <!-- Category filter -->
+  <div class="d-flex flex-wrap gap-2 justify-content-center mb-5">
+    <a href="{{ url_for('public.gallery') }}" class="btn btn-sm {% if not selected %}bt-btn-primary{% else %}btn-outline-secondary{% endif %}">All</a>
+    {% for cat in categories %}
+    <a href="{{ url_for('public.gallery', category=cat) }}"
+       class="btn btn-sm {% if selected == cat %}bt-btn-primary{% else %}btn-outline-secondary{% endif %}">
+      {{ cat }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Gallery masonry -->
+  {% if items %}
+  <div class="gallery-grid">
+    {% for item in items %}
+    <div class="gallery-item" data-aos="zoom-in">
+      {% if item.media_type == 'video' %}
+        <video src="{{ url_for('static', filename=item.media_path) }}" controls class="w-100"></video>
+      {% else %}
+        <img src="{{ url_for('static', filename=item.media_path) }}" alt="{{ item.title }}" />
+      {% endif %}
+      <div class="gallery-overlay">
+        <div>
+          <div class="small fw-600 text-white">{{ item.title }}</div>
+          <div class="badge bg-secondary x-small">{{ item.category }}</div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center text-muted py-5">
+    <i class="bi bi-images fs-1 d-block mb-2"></i>Gallery coming soon.
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

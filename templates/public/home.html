@@ -1,0 +1,301 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<!-- ── Hero ──────────────────────────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="container position-relative z-1">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="hero-badge">
+          <i class="bi bi-lightning-charge-fill"></i> India's #1 Solar Installer
+        </div>
+        <h1 class="hero-title mb-4">
+          Power Your World<br />
+          With <span class="gradient-text">Clean Solar</span><br />
+          Energy
+        </h1>
+        <p class="hero-subtitle mb-5">
+          BlueTech Engineer delivers premium solar panel installation, monitoring, and after-sales support — making
+          green energy accessible for every home and business.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('auth.register') }}" class="bt-btn-accent btn btn-lg fw-700">
+            <i class="bi bi-sun me-2"></i>Get Free Quote
+          </a>
+          <a href="{{ url_for('public.gallery') }}" class="btn btn-lg btn-outline-light fw-600">
+            <i class="bi bi-images me-2"></i>View Projects
+          </a>
+        </div>
+        <div class="d-flex gap-4 mt-5">
+          <div>
+            <div class="fw-800 fs-5 text-accent">500+</div>
+            <div class="small text-muted">Installations</div>
+          </div>
+          <div class="vr opacity-25"></div>
+          <div>
+            <div class="fw-800 fs-5 text-accent">10 MW</div>
+            <div class="small text-muted">Capacity Deployed</div>
+          </div>
+          <div class="vr opacity-25"></div>
+          <div>
+            <div class="fw-800 fs-5 text-accent">4.9★</div>
+            <div class="small text-muted">Customer Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block" data-aos="fade-left" data-aos-delay="200">
+        <div class="position-relative text-center">
+          <!-- Solar illustration with CSS art -->
+          <div class="solar-hero-art mx-auto">
+            <div class="solar-panel-visual pulse-glow">
+              <i class="bi bi-sun-fill"
+                style="font-size:7rem; color:#f59e0b; filter:drop-shadow(0 0 30px #f59e0b88)"></i>
+              <div class="mt-3">
+                <div class="d-flex justify-content-center gap-2 mb-2">
+                  {% for i in range(4) %}
+                  <div
+                    style="width:60px;height:40px;background:linear-gradient(135deg,#1e3a5f,#0369a1);border-radius:4px;border:1px solid rgba(14,165,233,0.4)">
+                  </div>
+                  {% endfor %}
+                </div>
+                <div class="d-flex justify-content-center gap-2 mb-2">
+                  {% for i in range(4) %}
+                  <div
+                    style="width:60px;height:40px;background:linear-gradient(135deg,#1e3a5f,#0369a1);border-radius:4px;border:1px solid rgba(14,165,233,0.4)">
+                  </div>
+                  {% endfor %}
+                </div>
+                <div class="d-flex justify-content-center gap-2">
+                  {% for i in range(4) %}
+                  <div
+                    style="width:60px;height:40px;background:linear-gradient(135deg,#1e3a5f,#0369a1);border-radius:4px;border:1px solid rgba(14,165,233,0.4)">
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Floating info cards -->
+          <div class="position-absolute top-0 end-0 glass-card p-3 rounded-3" style="margin-right:-20px">
+            <div class="text-accent fw-700 fs-5">₹0</div>
+            <div class="small text-muted">Electricity Bill</div>
+          </div>
+          <div class="position-absolute bottom-0 start-0 glass-card p-3 rounded-3" style="margin-left:-10px">
+            <div class="text-success fw-700 fs-5"><i class="bi bi-graph-up-arrow"></i> 25yr</div>
+            <div class="small text-muted">Panel Warranty</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats Strip ────────────────────────────────────────────────────────── -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-6 col-md-3" data-aos="fade-up">
+        <div class="stat-item border-end border-secondary">
+          <div class="stat-number">500+</div>
+          <div class="small text-muted">Happy Customers</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="stat-item border-end border-secondary">
+          <div class="stat-number">10 MW</div>
+          <div class="small text-muted">Installed Capacity</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="stat-item border-end border-secondary">
+          <div class="stat-number">15+</div>
+          <div class="small text-muted">Solar Brands</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="stat-item">
+          <div class="stat-number">5★</div>
+          <div class="small text-muted">Google Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Why Us ─────────────────────────────────────────────────────────────── -->
+<section class="py-6" style="padding: 80px 0">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-label">Why BlueTech</span>
+      <h2 class="section-title">The Smart Choice for <span class="gradient-text">Solar Energy</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4">
+      {% set features = [
+      ('bi-shield-check-fill','bg-success bg-opacity-10 text-success','Certified & Insured','Government-approved MNRE
+      certified installers with full project insurance coverage.'),
+      ('bi-clock-fill','bg-primary bg-opacity-10 text-primary','Fast Installation','Complete solar setup in 3–7 days
+      from survey to final testing and commissioning.'),
+      ('bi-currency-rupee','bg-warning bg-opacity-10 text-warning','Best Pricing','Competitive quotes with EMI options
+      and subsidy assistance for PM Surya Ghar scheme.'),
+      ('bi-headset','bg-info bg-opacity-10 text-info','24/7 Support','Dedicated customer portal, WhatsApp support, and
+      on-site maintenance team.'),
+      ('bi-graph-up-arrow','bg-danger bg-opacity-10 text-danger','ROI Tracking','Realtime monitoring dashboard to track
+      savings, generation, and payback period.'),
+      ('bi-award-fill','bg-success bg-opacity-10 text-success','Premium Brands','We stock only Tier-1 panels — Adani,
+      Tata, Waaree, Luminous, and more.'),
+      ] %}
+      {% for icon, cls, title, desc in features %}
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+        <div class="bt-card p-4 h-100">
+          <div class="contact-icon {{ cls }} mb-3" style="width:52px;height:52px;border-radius:14px">
+            <i class="bi {{ icon }}"></i>
+          </div>
+          <h5 class="fw-700 mb-2">{{ title }}</h5>
+          <p class="text-muted small mb-0">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Brands ─────────────────────────────────────────────────────────────── -->
+{% if brands %}
+<section class="py-5"
+  style="background: var(--bt-card-bg); border-top: 1px solid var(--bt-border); border-bottom: 1px solid var(--bt-border)">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-label">Our Brands</span>
+      <h2 class="section-title">Trusted <span class="gradient-text">Solar Brands</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4">
+      {% for brand in brands %}
+      <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 60 }}">
+        <div class="brand-card">
+          {% if brand.logo_path %}
+          <img src="{{ url_for('static', filename=brand.logo_path) }}" alt="{{ brand.name }}" class="brand-logo" />
+          {% else %}
+          <div class="brand-icon-fallback"><i class="bi bi-sun-fill"></i></div>
+          {% endif %}
+          <h6 class="fw-700 mb-1">{{ brand.name }}</h6>
+          {% if brand.efficiency %}<div class="small text-accent">{{ brand.efficiency }} Efficiency</div>{% endif %}
+          {% if brand.warranty %}<div class="small text-muted mt-1"><i class="bi bi-shield-check"></i> {{ brand.warranty
+            }}</div>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ── How It Works ───────────────────────────────────────────────────────── -->
+<section style="padding: 80px 0">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-label">Process</span>
+      <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4 align-items-start">
+      {% set steps = [
+      ('1','bi-person-plus-fill','Register & Apply','Sign up in minutes and submit your solar requirement form
+      online.'),
+      ('2','bi-search','Site Survey','Our expert engineers visit your property for a detailed solar audit.'),
+      ('3','bi-clipboard-check-fill','Get Your Quote','Receive a transparent, itemized quote within 24 hours.'),
+      ('4','bi-lightning-charge-fill','Installation','Certified team installs your system in 10-15 working days.'),
+      ] %}
+      {% for num, icon, title, desc in steps %}
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+        <div class="text-center position-relative">
+          <div class="mx-auto mb-3"
+            style="width:70px;height:70px;background:linear-gradient(135deg,rgba(2,132,199,0.15),rgba(2,132,199,0.05));border:2px solid rgba(2,132,199,0.3);border-radius:20px;display:flex;align-items:center;justify-content:center">
+            <i class="bi {{ icon }} fs-3 text-sky"></i>
+          </div>
+          <div class="step-number text-accent fw-800 fs-4 mb-1">{{ num }}</div>
+          <h6 class="fw-700 mb-2">{{ title }}</h6>
+          <p class="small text-muted mb-0">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Gallery Preview ────────────────────────────────────────────────────── -->
+{% if gallery_items %}
+<section style="padding: 80px 0; background: var(--bt-card-bg); border-top: 1px solid var(--bt-border)">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-label">Our Work</span>
+      <h2 class="section-title">Real <span class="gradient-text">Installations</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-3">
+      {% for item in gallery_items[:6] %}
+      <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 60 }}">
+        <div class="gallery-item rounded-3">
+          <img src="{{ url_for('static', filename=item.media_path) }}" alt="{{ item.title }}"
+            style="height:220px;object-fit:cover;width:100%" />
+          <div class="gallery-overlay">
+            <div>
+              <div class="small fw-600 text-white">{{ item.title }}</div>
+              <div class="x-small text-muted">{{ item.category }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="{{ url_for('public.gallery') }}" class="btn bt-btn-primary">View All Projects <i
+          class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ── CTA ────────────────────────────────────────────────────────────────── -->
+<section style="padding: 80px 0">
+  <div class="container">
+    <div class="glass-card p-5 text-center position-relative overflow-hidden" data-aos="zoom-in"
+      style="border-radius:24px">
+      <div class="glow-orb"
+        style="width:300px;height:300px;background:rgba(2,132,199,0.12);top:-100px;left:50%;transform:translateX(-50%);filter:blur(60px)">
+      </div>
+      <div class="position-relative z-1">
+        <h2 class="section-title mb-3">Ready to Go <span class="gradient-text">Solar?</span></h2>
+        <p class="text-muted mb-4">Join 500+ families saving on electricity bills. Get a free site survey today.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="{{ url_for('auth.register') }}" class="bt-btn-accent btn btn-lg">
+            <i class="bi bi-sun me-2"></i>Get Free Quote
+          </a>
+          <a href="{{ url_for('public.contact') }}" class="btn btn-lg btn-outline-light">
+            <i class="bi bi-telephone me-2"></i>Call Us Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    if (window.scrollY > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+</script>
+{% endblock %}

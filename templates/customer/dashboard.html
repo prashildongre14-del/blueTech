@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<!-- Portal Header -->
+<div class="portal-header">
+  <div class="container">
+    <div class="d-flex align-items-center gap-4">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#0369a1,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;font-weight:800">
+        {{ customer.name[0].upper() }}
+      </div>
+      <div>
+        <h4 class="fw-800 mb-1">Welcome back, {{ customer.name.split()[0] }}!</h4>
+        <div class="text-muted small"><i class="bi bi-geo-alt me-1"></i>{{ customer.city }}, {{ customer.state }} &nbsp;·&nbsp; <i class="bi bi-lightning me-1"></i>{{ customer.solar_capacity_required }} kW system</div>
+      </div>
+      <div class="ms-auto">
+        <a href="{{ url_for('customer.new_order') }}" class="bt-btn-accent btn">
+          <i class="bi bi-plus-lg me-1"></i>New Order
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-4">
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    {% set total = orders|length %}
+    {% set completed = orders|selectattr('status','equalto','Completed')|list|length %}
+    {% set pending = orders|selectattr('status','equalto','Pending')|list|length %}
+    <div class="col-4">
+      <div class="stat-card text-center">
+        <div class="stat-card-value">{{ total }}</div>
+        <div class="stat-card-label">Total Orders</div>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="stat-card text-center">
+        <div class="stat-card-value text-warning">{{ pending }}</div>
+        <div class="stat-card-label">Pending</div>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="stat-card text-center">
+        <div class="stat-card-value text-success">{{ completed }}</div>
+        <div class="stat-card-label">Completed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders -->
+  <h5 class="fw-700 mb-3">My Orders</h5>
+  {% if orders %}
+  <div class="row g-4">
+    {% for order in orders %}
+    <div class="col-md-6 col-lg-4">
+      <div class="bt-card p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <div class="fw-700 mb-1">Order #{{ order.id }}</div>
+            <div class="small text-muted">{{ order.created_at.strftime('%d %b %Y') }}</div>
+          </div>
+          <span class="badge status-{{ order.status.lower().replace(' ','-') }} px-3 py-2 rounded-pill">
+            {{ order.status }}
+          </span>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="text-muted">Progress</span>
+            <span class="text-accent fw-600">
+              {% if order.project_reports %}{{ order.project_reports[-1].progress_percentage }}%{% else %}0%{% endif %}
+            </span>
+          </div>
+          <div class="bt-progress">
+            <div class="bt-progress-bar" style="width:{% if order.project_reports %}{{ order.project_reports[-1].progress_percentage }}{% else %}0{% endif %}%"></div>
+          </div>
+        </div>
+
+        <ul class="list-unstyled small text-muted mb-3">
+          <li class="mb-1"><i class="bi bi-lightning-charge me-1 text-accent"></i>{{ order.capacity_required }} kW</li>
+          <li class="mb-1"><i class="bi bi-house me-1 text-accent"></i>{{ order.roof_type }}</li>
+          {% if order.brand %}<li class="mb-1"><i class="bi bi-award me-1 text-accent"></i>{{ order.brand.name }}</li>{% endif %}
+          {% if order.quote_amount > 0 %}
+          <li><i class="bi bi-currency-rupee me-1 text-accent"></i>₹{{ "{:,.0f}".format(order.quote_amount) }}</li>
+          {% endif %}
+        </ul>
+
+        <a href="{{ url_for('customer.order_detail', oid=order.id) }}" class="btn btn-sm btn-outline-secondary w-100">
+          View Details <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="bt-card p-5 text-center">
+    <i class="bi bi-sun fs-1 text-accent d-block mb-3"></i>
+    <h5 class="fw-700 mb-2">No orders yet</h5>
+    <p class="text-muted mb-4">Place your first solar installation order today.</p>
+    <a href="{{ url_for('customer.new_order') }}" class="bt-btn-accent btn">
+      <i class="bi bi-plus-lg me-1"></i>Place Order
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

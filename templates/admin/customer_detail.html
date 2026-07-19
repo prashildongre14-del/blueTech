@@ -1,0 +1,76 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Customer – {{ customer.name }}{% endblock %}
+{% block page_title %}{{ customer.name }}{% endblock %}
+{% block page_subtitle %}Customer profile & order history{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="bt-card p-4">
+      <div class="text-center mb-4">
+        <div class="mx-auto mb-3"
+          style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#0369a1,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff">
+          {{ customer.name[0].upper() }}
+        </div>
+        <h5 class="fw-700 mb-1">{{ customer.name }}</h5>
+        <div class="small text-muted">{{ customer.user.email }}</div>
+      </div>
+      <hr class="border-secondary">
+      <ul class="list-unstyled small">
+        <li class="mb-2"><i class="bi bi-telephone-fill text-accent me-2"></i>{{ customer.mobile_number }}</li>
+        <li class="mb-2"><i class="bi bi-geo-alt-fill text-accent me-2"></i>{{ customer.address }}, {{ customer.city }},
+          {{ customer.state }}</li>
+        <li class="mb-2"><i class="bi bi-house-fill text-accent me-2"></i>{{ customer.roof_type }}</li>
+        <li class="mb-2"><i class="bi bi-lightning-fill text-accent me-2"></i>{{ customer.solar_capacity_required }} kW
+          required</li>
+        {% if customer.electricity_bill_path %}
+        <li class="mb-2"><i class="bi bi-file-earmark-pdf-fill text-danger me-2"></i>
+          <a href="{{ url_for('static', filename=customer.electricity_bill_path) }}" target="_blank"
+            class="text-accent">View Bill</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="bt-card p-0">
+      <div class="px-4 py-3 border-bottom" style="border-color:var(--bt-border)!important">
+        <h6 class="fw-700 mb-0">Orders ({{ customer.orders|length }})</h6>
+      </div>
+      <div class="table-responsive">
+        <table class="bt-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Capacity</th>
+              <th>Brand</th>
+              <th>Status</th>
+              <th>Quote</th>
+              <th>Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in customer.orders %}
+            <tr>
+              <td>#{{ order.id }}</td>
+              <td>{{ order.capacity_required }} kW</td>
+              <td>{{ order.brand.name if order.brand else '—' }}</td>
+              <td><span class="badge status-{{ order.status.lower().replace(' ','-') }} px-2 py-1">{{ order.status
+                  }}</span></td>
+              <td>{% if order.quote_amount %}₹{{ "{:,.0f}".format(order.quote_amount) }}{% else %}—{% endif %}</td>
+              <td class="small text-muted">{{ order.created_at.strftime('%d %b %Y') }}</td>
+              <td><a href="{{ url_for('admin.order_detail', oid=order.id) }}"
+                  class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a></td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="7" class="text-center text-muted py-3">No orders.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

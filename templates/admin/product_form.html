@@ -1,0 +1,50 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}{% if product %}Edit Product{% else %}Add Product{% endif %}{% endblock %}
+{% block page_title %}{% if product %}Edit Product{% else %}Add Product{% endif %}{% endblock %}
+{% block content %}
+<div style="max-width:600px">
+  <div class="bt-card p-4">
+    <form method="POST">
+      <div class="mb-3">
+        <label class="bt-label">Brand *</label>
+        <select name="brand_id" class="bt-form-control form-control" required>
+          <option value="" disabled {% if not product %}selected{% endif %}>Select brand</option>
+          {% for b in brands %}
+          <option value="{{ b.id }}" {% if product and product.brand_id == b.id %}selected{% endif %}>{{ b.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="bt-label">Product Name *</label>
+        <input type="text" name="name" class="bt-form-control form-control" value="{{ product.name if product else '' }}" required />
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="bt-label">Type *</label>
+          <select name="type" class="bt-form-control form-control" required>
+            {% for t in ['Panel','Inverter','Battery','Mounting Structure','Cable','Accessory'] %}
+            <option value="{{ t }}" {% if product and product.type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="bt-label">Capacity</label>
+          <input type="text" name="capacity" class="bt-form-control form-control" placeholder="e.g. 400W" value="{{ product.capacity if product else '' }}" />
+        </div>
+        <div class="col-12">
+          <label class="bt-label">Price (₹) *</label>
+          <input type="number" name="price" class="bt-form-control form-control" step="0.01" min="0" value="{{ product.price if product else '' }}" required />
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="bt-label">Description</label>
+        <textarea name="description" class="bt-form-control form-control" rows="3">{{ product.description if product else '' }}</textarea>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn bt-btn-primary">{{ 'Update Product' if product else 'Add Product' }}</button>
+        <a href="{{ url_for('admin.products') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

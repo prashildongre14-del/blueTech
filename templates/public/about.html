@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}About Us{% endblock %}
+{% block content %}
+<!-- Hero -->
+<section style="padding:80px 0;background:linear-gradient(135deg,var(--bt-dark),#0f172a)">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <span class="section-label">Our Story</span>
+        <h1 class="section-title mb-4">Pioneering <span class="gradient-text">Solar Energy</span> in India</h1>
+        <p class="text-muted mb-4">BlueTech Engineer, a venture by Technotium Tech, has been at the forefront of India's
+          solar revolution since 2024. We have empowered hundreds of households and businesses to break free from rising
+          electricity costs.</p>
+        <p class="text-muted mb-4">With a team of MNRE-certified engineers and partnerships with Tier-1 global solar
+          brands, we deliver world-class solar installations with unmatched after-sales support.</p>
+        <a href="{{ url_for('auth.register') }}" class="btn bt-btn-accent fw-700">
+          <i class="bi bi-sun me-2"></i>Get Your Free Quote
+        </a>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="row g-3">
+          {% for val, label in [('500+','Installations Done'),('10 MW','Capacity Deployed'),('2 Yrs','Industry
+          Experience'),('4.9★','Customer Rating')] %}
+          <div class="col-6">
+            <div class="glass-card p-4 text-center">
+              <div class="fw-800 fs-2 gradient-text">{{ val }}</div>
+              <div class="small text-muted mt-1">{{ label }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section style="padding:80px 0">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-label">Leadership</span>
+      <h2 class="section-title">Meet Our <span class="gradient-text">Team</span></h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {% for name, role, icon in [('Rajan Mehta','Founder & CEO','person-fill'),('Priya Sharma','Head of
+      Engineering','tools'),('Arjun Patel','Sales Director','graph-up-arrow'),('Kavya Nair','Customer
+      Success','headset')] %}
+      <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 80 }}">
+        <div class="bt-card p-4 text-center">
+          <div class="mx-auto mb-3"
+            style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#0369a1,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff">
+            <i class="bi bi-{{ icon }}"></i>
+          </div>
+          <div class="fw-700 mb-1">{{ name }}</div>
+          <div class="small text-muted">{{ role }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section style="padding:60px 0;background:var(--bt-card-bg);border-top:1px solid var(--bt-border)">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="section-title">Certifications & <span class="gradient-text">Partnerships</span></h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {% for cert in ['MNRE Certified','ISO 9001:2015','IEC 61215 Compliant','PM Surya Ghar Partner','NABCEP
+      Certified','GST Registered'] %}
+      <div class="col-auto" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 60 }}">
+        <div class="glass-card px-4 py-3 d-flex align-items-center gap-2">
+          <i class="bi bi-patch-check-fill text-accent"></i>
+          <span class="small fw-600">{{ cert }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
